@@ -1,0 +1,244 @@
+@import url("https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Aleo:ital,wght@0,100..900;1,100..900&display=swap");
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 976px;
+  --breakpoint-xl: 1400px;
+  /* --breakpoint-xl: 1580px; */
+
+  --font-display: "Urbanist", sans-serif;
+  --color-background: #23220f;
+  --white-color: #ffffff;
+  --brand-color: #f6e304;
+  --card-gray: #1f1d1d;
+  --color-surface: #000000;
+  --brand-font: "Aleo", serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  html {
+    font-family: var(--font-display);
+
+    @apply scroll-smooth;
+  }
+  body {
+    background-color: #101112;
+    font-family: var(--font-display);
+    @apply text-white;
+  }
+  a {
+    color: white;
+  }
+}
+
+@layer components {
+  .header-glass {
+    background-color: color-mix(in srgb, var(--white-color) 10%, transparent);
+    backdrop-filter: blur(14px);
+    /* border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent); */
+  }
+  .glass-strong {
+    background-color: color-mix(in srgb, var(--brand-color) 5%, transparent);
+    backdrop-filter: blur(24px);
+    /* border: 1px solid color-mix(in srgb, var(--color-border) 60%, transparent); */
+  }
+
+  .brandLogo {
+    font-family: var(--brand-font);
+    font-size: 22px;
+    font-weight: 400;
+  }
+  header {
+    @apply md:w-220 h-14  md:h-14 fixed left-0 right-0 border-2 border-white/10 bg-white/5  rounded-full mx-auto flex items-center justify-between px-6 mt-10 z-50;
+    .contact-btn {
+      @apply hidden md:block bg-(--brand-color) cursor-pointer text-black px-4 py-1.5 rounded-full text-[16px] font-normal hover:bg-yellow-300;
+    }
+  }
+  .hdglow {
+    @apply absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-87.5 h-87.5 bg-(--brand-color) opacity-15 blur-[100px] md:-z-5;
+  }
+
+  .mainNav {
+    @apply hidden md:flex gap-8 text-[16px];
+    a:hover {
+      @apply text-(--brand-color);
+    }
+  }
+
+  h1 {
+    @apply text-7xl font-bold leading-tight;
+  }
+  .btn {
+    @apply px-8 py-3 border border-white/20 rounded-full text-[18px] font-normal cursor-pointer;
+  }
+  .cta-brand-btn {
+    @apply bg-(--brand-color) text-black hover:bg-yellow-400;
+  }
+  h2 {
+    @apply text-7xl font-bold leading-tight;
+  }
+  h3 {
+    @apply text-xl font-normal leading-tight text-(--brand-color);
+  }
+
+  h5 {
+    @apply text-2xl font-normal leading-tight text-gray-300;
+  }
+  h6 {
+    @apply text-xl font-normal leading-tight text-center text-(--brand-color) py-3;
+  }
+
+  footer {
+    h4 {
+      @apply text-(--brand-color) font-bold text-[18px];
+    }
+  }
+  .footer-nav li a {
+    display: block;
+    padding: 2px 4px;
+  }
+  .footer-contact {
+    @apply flex flex-col gap-3 mt-2;
+  }
+  .footer-contact li {
+    @apply flex gap-2 flex-row items-center;
+  }
+
+  .about-ul li {
+    @apply mt-2 flex flex-2 gap-2;
+    svg {
+      @apply mt-1;
+    }
+  }
+}
+
+@layer utilities {
+  .container {
+    @apply px-2 mx-auto;
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+
+  @keyframes slow-drift {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(20px, -30px);
+    }
+    50% {
+      transform: translate(-15px, -20px);
+    }
+    75% {
+      transform: translate(30px, 10px);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out both;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+
+  .animation-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .animation-delay-800 {
+    animation-delay: 800ms;
+  }
+
+  @keyframes animated-border {
+    0% {
+      stroke-dashoffset: 400;
+    }
+    100% {
+      stroke-dashoffset: -550;
+    }
+  }
+
+  .group:hover .animated-border-path {
+    animation: animated-border 1.5s linear infinite;
+  }
+
+  .animated-border:hover {
+    background-color: color-mix(in srgb, #26c4b8 15%, transparent);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 20px color-mix(in srgb, #26c4b8 20%, transparent);
+  }
+
+  .timeline-glow {
+    box-shadow:
+      0 0 40px color-mix(in srgb, var(--color-primary) 35%, transparent),
+      0 0 80px color-mix(in srgb, var(--color-primary) 25%, transparent);
+  }
+}
